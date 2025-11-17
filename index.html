@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>コンサートポスター デザイン</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1 class="title">Friday Music Escape</h1>
+        <p class="subtitle">名曲とダンスで、特別な金曜の夜を。</p>
+      </div>
+
+      <div class="poster-main">
+        <img src="./img/poster1.png" id="poster1" alt="Concert Poster Front" />
+      </div>
+
+      <div class="poster-back">
+        <img
+          src="./img/poster2-1.png"
+          id="poster2-1"
+          alt="Concert Poster Back 1"
+        />
+        <img
+          src="./img/poster2-2.png"
+          id="poster2-2"
+          alt="Concert Poster Back 2"
+        />
+      </div>
+    </div>
+
+    <script>
+      async function loadImages() {
+        try {
+          const poster1Data = await window.fs.readFile("poster1.png");
+          const poster21Data = await window.fs.readFile("poster2-1.png");
+          const poster22Data = await window.fs.readFile("poster2-2.png");
+
+          const blob1 = new Blob([poster1Data], { type: "image/png" });
+          const blob21 = new Blob([poster21Data], { type: "image/png" });
+          const blob22 = new Blob([poster22Data], { type: "image/png" });
+
+          document.getElementById("poster1").src = URL.createObjectURL(blob1);
+          document.getElementById("poster2-1").src =
+            URL.createObjectURL(blob21);
+          document.getElementById("poster2-2").src =
+            URL.createObjectURL(blob22);
+        } catch (error) {
+          console.error("画像の読み込みエラー:", error);
+        }
+      }
+
+      loadImages();
+    </script>
+  </body>
+</html>
